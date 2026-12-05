@@ -1,4 +1,7 @@
-import { SEASON_PORTRAITS } from '@/features/home/components/portrait/portrait-image'
+import {
+  PORTRAIT_IMAGE,
+  SEASON_PORTRAITS,
+} from '@/features/home/components/portrait/portrait-image'
 import {
   SEASON_HOME_PATHS,
   SEASON_OFF_PREFIX,
@@ -77,15 +80,20 @@ export function buildThemeInitScript(seasons: readonly SeasonRule[] = SEASONS): 
         off = localStorage.getItem(${JSON.stringify(SEASON_OFF_PREFIX)} + season + '-' + dated.edition) === '1';
       } catch {}
     }
-    if (season && !off && !retroActive) {
-      document.documentElement.setAttribute('data-season', season);
-      // The seasonal portrait is the home page's LCP image: start it now.
+    const dressed = season && !off && !retroActive;
+    if (dressed) document.documentElement.setAttribute('data-season', season);
+
+    // The home portrait is the page's LCP image, and every copy of it is a lazy <img>:
+    // start the one the visitor sees now, once (this script runs twice, see the layout).
+    const raw = location.pathname;
+    const path = raw.length > 1 && raw.endsWith('/') ? raw.slice(0, -1) : raw;
+    if (${JSON.stringify(SEASON_HOME_PATHS)}.includes(path)) {
       const portraits = ${JSON.stringify(SEASON_PORTRAITS)};
-      const raw = location.pathname;
-      const path = raw.length > 1 && raw.endsWith('/') ? raw.slice(0, -1) : raw;
-      const portrait = portraits[season];
-      if (portrait && ${JSON.stringify(SEASON_HOME_PATHS)}.includes(path)) {
+      const which = dressed && portraits[season] ? season : 'plain';
+      const portrait = which === 'plain' ? ${JSON.stringify(PORTRAIT_IMAGE)} : portraits[which];
+      if (!document.head.querySelector('link[data-home-portrait="' + which + '"]')) {
         const link = document.createElement('link');
+        link.setAttribute('data-home-portrait', which);
         link.setAttribute('rel', 'preload');
         link.setAttribute('as', 'image');
         link.setAttribute('imagesrcset', portrait.srcSet);

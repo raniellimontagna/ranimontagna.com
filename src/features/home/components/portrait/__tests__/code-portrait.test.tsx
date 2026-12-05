@@ -219,7 +219,14 @@ describe('CodePortrait', () => {
       expect(natal).toHaveAttribute('data-season-only', 'natal')
       expect(natal.getAttribute('srcset')).toBe(NATAL_PORTRAIT_IMAGE.srcSet)
       expect(plain.getAttribute('data-season-hide')?.split(' ')).toContain('natal')
-      expect(plain).not.toHaveAttribute('loading')
+    })
+
+    it('leaves the preload to the head script, so a hidden plain photo is not fetched', () => {
+      vi.mocked(preload).mockClear()
+      const { plain } = renderSeasonal()
+      expect(preload).not.toHaveBeenCalled()
+      expect(plain).toHaveAttribute('loading', 'lazy')
+      expect(plain.getAttribute('fetchpriority')).toBe('high')
     })
 
     it('samples the Christmas photo when the page is in season', () => {

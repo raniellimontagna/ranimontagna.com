@@ -246,12 +246,18 @@ export function CodePortrait({ image, seasonImages, alt, getReveal }: CodePortra
     }
   }, [season, retro])
 
-  preload(image.src, {
-    as: 'image',
-    imageSrcSet: image.srcSet,
-    imageSizes: image.sizes,
-    fetchPriority: 'high',
-  })
+  // With seasonal copies, the locale <head> init script preloads whichever photo the
+  // date shows, and every copy is lazy: a hidden plain photo would otherwise download in
+  // season and split the bandwidth with the one on screen (the LCP image).
+  const seasonal = seasons.length > 0
+  if (!seasonal) {
+    preload(image.src, {
+      as: 'image',
+      imageSrcSet: image.srcSet,
+      imageSizes: image.sizes,
+      fetchPriority: 'high',
+    })
+  }
 
   return (
     <div
@@ -267,6 +273,7 @@ export function CodePortrait({ image, seasonImages, alt, getReveal }: CodePortra
         sizes={image.sizes}
         alt={alt}
         fetchPriority="high"
+        loading={seasonal ? 'lazy' : undefined}
         decoding="async"
         data-season-hide={seasons.map(([id]) => id).join(' ') || undefined}
         className="absolute inset-0 h-full w-full object-cover object-[50%_20%]"
