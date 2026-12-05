@@ -100,6 +100,14 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={locale} className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        {/*
+          The same script twice. Next puts the stylesheets above it, and a classic inline
+          script waits for them: that one sets the attributes before the first paint. The
+          async module copy does not wait for the CSS, so the seasonal portrait's preload
+          (the home page's LCP image) starts with the HTML instead of after the CSS. Both
+          runs write the same values, and the preload is added only once.
+        */}
+        <script type="module" async dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <meta
           name="viewport"

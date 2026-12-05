@@ -132,6 +132,14 @@ describe('locale head season', () => {
       },
     )
 
+    it('adds the preload once when the script runs twice (module and classic copies)', () => {
+      today(12, 10)
+      visit('/')
+      runThemeInitScript()
+      runThemeInitScript()
+      expect(preloads()).toHaveLength(1)
+    })
+
     it('skips other pages and other dates', () => {
       today(12, 10)
       visit('/blog')

@@ -79,13 +79,19 @@ export function buildThemeInitScript(seasons: readonly SeasonRule[] = SEASONS): 
     }
     if (season && !off && !retroActive) {
       document.documentElement.setAttribute('data-season', season);
-      // The seasonal portrait is the home page's LCP image: start it now.
+      // The seasonal portrait is the home page's LCP image: start it now, once (this
+      // script runs twice, see the layout).
       const portraits = ${JSON.stringify(SEASON_PORTRAITS)};
       const raw = location.pathname;
       const path = raw.length > 1 && raw.endsWith('/') ? raw.slice(0, -1) : raw;
       const portrait = portraits[season];
-      if (portrait && ${JSON.stringify(SEASON_HOME_PATHS)}.includes(path)) {
+      if (
+        portrait &&
+        ${JSON.stringify(SEASON_HOME_PATHS)}.includes(path) &&
+        !document.head.querySelector('link[data-season-portrait="' + season + '"]')
+      ) {
         const link = document.createElement('link');
+        link.setAttribute('data-season-portrait', season);
         link.setAttribute('rel', 'preload');
         link.setAttribute('as', 'image');
         link.setAttribute('imagesrcset', portrait.srcSet);
