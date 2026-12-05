@@ -153,6 +153,45 @@ describe('locale head season', () => {
     })
   })
 
+  describe('plain portrait preload', () => {
+    const preloads = () =>
+      document.head.querySelectorAll('link[rel="preload"][imagesrcset*="/portrait/v"]')
+
+    beforeEach(() => {
+      for (const link of document.head.querySelectorAll('link[rel="preload"]')) link.remove()
+    })
+
+    it('starts the plain photo out of season on the home page, once', () => {
+      today(7, 15)
+      visit('/en')
+      runThemeInitScript()
+      runThemeInitScript()
+      const [link, ...rest] = preloads()
+      expect(rest).toHaveLength(0)
+      expect(link).toHaveAttribute('fetchpriority', 'high')
+      expect(link.getAttribute('imagesizes')).toBe('(max-width: 1023px) 100vw, 50vw')
+    })
+
+    it('starts the plain photo, not the seasonal one, in a retro world or with the season off', () => {
+      today(12, 10)
+      window.sessionStorage.setItem('retro-mode', 'xp')
+      runThemeInitScript()
+      expect(preloads()).toHaveLength(1)
+      expect(document.head.querySelectorAll('link[imagesrcset*="/natal-v"]')).toHaveLength(0)
+    })
+
+    it('starts only the seasonal photo in season, and nothing off the home page', () => {
+      today(12, 10)
+      runThemeInitScript()
+      expect(preloads()).toHaveLength(0)
+
+      today(7, 15)
+      visit('/blog')
+      runThemeInitScript()
+      expect(preloads()).toHaveLength(0)
+    })
+  })
+
   it.each([
     [11, 24, 23, 59],
     [11, 25, 0, 0],
