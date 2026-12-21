@@ -61,7 +61,6 @@ export function MermaidDiagram({ chart, loadMermaid = loadDefaultMermaid }: Merm
           fontSize: 16,
           flowchart: {
             useMaxWidth: true,
-            htmlLabels: false,
             curve: reducedMotion ? 'linear' : 'basis',
             padding: 20,
           },
