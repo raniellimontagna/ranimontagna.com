@@ -1,11 +1,5 @@
 export type MacIconKind =
-  | 'folder'
-  | 'disk'
-  | 'trash'
-  | 'trash-full'
-  | 'document'
-  | 'app'
-  | 'computer'
+  'folder' | 'disk' | 'trash' | 'trash-full' | 'document' | 'app' | 'computer'
 
 /** One-bit drawings, black on white, in the spirit of the 1984 desktop. All original. */
 export function MacIcon({ kind, size = 40 }: { kind: MacIconKind; size?: number }) {

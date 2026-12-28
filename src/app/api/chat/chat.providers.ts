@@ -13,14 +13,7 @@ export type ProviderAttempt = {
 }
 
 export type ProviderFailureCategory =
-  | 'disabled'
-  | 'auth'
-  | 'invalid'
-  | 'rate-limit'
-  | 'safety'
-  | 'cancelled'
-  | 'timeout'
-  | 'upstream'
+  'disabled' | 'auth' | 'invalid' | 'rate-limit' | 'safety' | 'cancelled' | 'timeout' | 'upstream'
 
 export type ProviderFailure = {
   ok: false

@@ -1,9 +1,7 @@
 const DAY_MS = 86_400_000
 
 export type JuninaCountdown =
-  | { kind: 'days'; days: number }
-  | { kind: 'sao-joao' }
-  | { kind: 'arraia' }
+  { kind: 'days'; days: number } | { kind: 'sao-joao' } | { kind: 'arraia' }
 
 /** Days to São João (24 June of the edition); the day itself; then the arraiá to the end of June. */
 export function juninaCountdown(now: Date, edition: number): JuninaCountdown {

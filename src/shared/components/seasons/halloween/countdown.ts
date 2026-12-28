@@ -1,9 +1,7 @@
 const DAY_MS = 86_400_000
 
 export type HalloweenCountdown =
-  | { kind: 'days'; days: number }
-  | { kind: 'halloween' }
-  | { kind: 'after' }
+  { kind: 'days'; days: number } | { kind: 'halloween' } | { kind: 'after' }
 
 /** Days to 31 October of the edition; the night itself; then goodbye until next year. */
 export function halloweenCountdown(now: Date, edition: number): HalloweenCountdown {
