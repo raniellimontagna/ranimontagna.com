@@ -1,7 +1,5 @@
 type JsonBodyResult =
-  | { status: 'ok'; value: unknown }
-  | { status: 'invalid' }
-  | { status: 'too-large' }
+  { status: 'ok'; value: unknown } | { status: 'invalid' } | { status: 'too-large' }
 
 const LOOPBACK_HOSTNAMES = new Set(['127.0.0.1', '::1', 'localhost'])
 

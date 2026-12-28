@@ -1,7 +1,5 @@
 export type ChristmasCountdown =
-  | { kind: 'days'; days: number }
-  | { kind: 'christmas' }
-  | { kind: 'after' }
+  { kind: 'days'; days: number } | { kind: 'christmas' } | { kind: 'after' }
 
 const DAY_MS = 86_400_000
 

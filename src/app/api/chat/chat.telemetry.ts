@@ -3,9 +3,7 @@ import type { ChatProviderId, ProviderFailureCategory } from './chat.providers'
 import type { ChatValidationCode, ProviderCollectionFailureCode } from './chat.response'
 
 export type ChatTelemetryFailureCategory =
-  | ProviderFailureCategory
-  | ProviderCollectionFailureCode
-  | 'validation'
+  ProviderFailureCategory | ProviderCollectionFailureCode | 'validation'
 
 type ChatTelemetryCommon = {
   answerLength: number

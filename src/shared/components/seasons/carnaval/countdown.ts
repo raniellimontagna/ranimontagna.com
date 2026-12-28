@@ -3,9 +3,7 @@ import { easterSunday } from '@/shared/lib/seasons/seasons'
 const DAY_MS = 86_400_000
 
 export type CarnavalCountdown =
-  | { kind: 'days'; days: number }
-  | { kind: 'carnaval' }
-  | { kind: 'ashes' }
+  { kind: 'days'; days: number } | { kind: 'carnaval' } | { kind: 'ashes' }
 
 /** Days to the Saturday of Carnival (Easter − 50); Saturday to Tuesday; then Ash Wednesday. */
 export function carnavalCountdown(now: Date, edition: number): CarnavalCountdown {

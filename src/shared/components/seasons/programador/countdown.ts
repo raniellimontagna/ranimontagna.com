@@ -1,9 +1,7 @@
 const DAY_MS = 86_400_000
 
 export type ProgramadorCountdown =
-  | { kind: 'days'; days: number }
-  | { kind: 'day' }
-  | { kind: 'after' }
+  { kind: 'days'; days: number } | { kind: 'day' } | { kind: 'after' }
 
 /** Days to day 256 of the edition (12 September in a leap year); the day itself; then after. */
 export function programadorCountdown(now: Date, edition: number): ProgramadorCountdown {
